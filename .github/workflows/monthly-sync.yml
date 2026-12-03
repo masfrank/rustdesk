@@ -33,6 +33,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check the sync token
+        env:
+          TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::SYNC_TOKEN is not set. It must be a PAT with repo + workflow scope,\nso the sync can push libs/hbb_common to its fork and dispatch the build."
+            exit 1
+          fi
+
       - name: Sync with upstream
         env:
           SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}

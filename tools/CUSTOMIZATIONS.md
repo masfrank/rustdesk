@@ -21,6 +21,10 @@ The changes are deliberately kept small so a new upstream release can be re-base
 that way: upstream changes that pointer on almost every release, and a vendored folder conflicts on
 every single sync.
 
+Port literals that are only arbitrary test fixtures — for example the filename-sanitisation cases in
+`libs/scrap/src/common/record.rs` — are intentionally left alone; the shift only matters where the
+value is an actual service port.
+
 ## Required repository secrets
 
 | Secret | Used for |

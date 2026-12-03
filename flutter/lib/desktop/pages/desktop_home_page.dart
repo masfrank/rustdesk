@@ -428,6 +428,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   }
 
   Widget buildHelpCards(String updateUrl) {
+    // fork: never show the update card
+    updateUrl = '';
     if (isWindows &&
         !bind.isDisableInstallation() &&
         bind.mainIsInstalled() &&

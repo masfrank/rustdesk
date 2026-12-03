@@ -1,0 +1,48 @@
+name: Monthly upstream sync
+
+# Pulls the latest rustdesk upstream, re-applies the private-server customizations and
+# then triggers the multi-platform build. Nothing is merged by hand: on conflict upstream
+# wins and tools/apply-custom.py rebuilds the custom part, so a sync either succeeds
+# completely or fails loudly on a step that needs attention.
+
+on:
+  schedule:
+    # 03:00 UTC on the first of every month
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          ref: master
+          fetch-depth: 0
+          submodules: recursive
+          token: ${{ secrets.SYNC_TOKEN }}
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync with upstream
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/sync-upstream.py
+          git push origin HEAD:master
+
+      - name: Trigger the build
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: gh workflow run flutter-nightly.yml --ref master

@@ -159,7 +159,7 @@ pub const OPTION_ALLOW_LOGON_SCREEN_PASSWORD: &str = "allow-logon-screen-passwor
 pub const OPTION_ALLOW_DEEP_LINK_PASSWORD: &str = "allow-deep-link-password";
 pub const OPTION_ALLOW_DEEP_LINK_SERVER_SETTINGS: &str = "allow-deep-link-server-settings";
 pub const OPTION_ONE_WAY_FILE_TRANSFER: &str = "one-way-file-transfer";
-pub const OPTION_ALLOW_HTTPS_21114: &str = "allow-https-21114";
+pub const OPTION_ALLOW_HTTPS_31264: &str = "allow-https-31264";
 pub const OPTION_USE_RAW_TCP_FOR_API: &str = "use-raw-tcp-for-api";
 pub const OPTION_HIDE_POWERED_BY_ME: &str = "hide-powered-by-me";
 pub const OPTION_MAIN_WINDOW_ALWAYS_ON_TOP: &str = "main-window-always-on-top";
@@ -393,7 +393,7 @@ pub const KEYS_BUILDIN_SETTINGS: &[&str] = &[
     OPTION_ALLOW_DEEP_LINK_PASSWORD,
     OPTION_ALLOW_DEEP_LINK_SERVER_SETTINGS,
     OPTION_ONE_WAY_FILE_TRANSFER,
-    OPTION_ALLOW_HTTPS_21114,
+    OPTION_ALLOW_HTTPS_31264,
     OPTION_ALLOW_HOSTNAME_AS_ID,
     OPTION_REGISTER_DEVICE,
     OPTION_HIDE_POWERED_BY_ME,

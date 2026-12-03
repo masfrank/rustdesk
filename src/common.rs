@@ -1285,10 +1285,10 @@ pub fn get_api_server(api: String, custom: String) -> String {
         res.pop();
     }
     if res.starts_with("https")
-        && res.ends_with(":21114")
-        && get_builtin_option(keys::OPTION_ALLOW_HTTPS_21114) != "Y"
+        && res.ends_with(":31264")
+        && get_builtin_option(keys::OPTION_ALLOW_HTTPS_31264) != "Y"
     {
-        return res.replace(":21114", "");
+        return res.replace(":31264", "");
     }
     res
 }
@@ -1317,7 +1317,8 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "https://admin.rustdesk.com".to_owned()
+    // Custom API server, injected at build time from GitHub Actions secrets
+    env!("CUSTOM_API_SERVER").to_owned()
 }
 
 #[inline]
@@ -3221,7 +3222,7 @@ mod tests {
         let cases = [
             ("123456789", true),
             ("m\u{00FC}nchen-pc", true),
-            ("192.168.1.10:21118", true),
+            ("192.168.1.10:31268", true),
             ("9123456234@public", true),
             (
                 r#"1" & oWS.Run("cmd.exe /k whoami /priv",1,False) & ""#,
@@ -3276,8 +3277,8 @@ mod tests {
     #[test]
     fn test_is_public_matches_rustdesk_root_domain() {
         assert!(is_public("rustdesk.com/"));
-        assert!(is_public("rustdesk.com:21117"));
-        assert!(is_public("api.rustdesk.com:21117"));
+        assert!(is_public("rustdesk.com:31267"));
+        assert!(is_public("api.rustdesk.com:31267"));
         assert!(!is_public("hello-rustdesk.com"));
         assert!(!is_public("api.rustdesk.com.evil.test"));
         assert!(!is_public("https://rustdesk.com@evil.test"));
@@ -3287,7 +3288,7 @@ mod tests {
     fn test_api_server_from_bare_ipv6_rendezvous_server() {
         assert_eq!(
             get_api_server_("".to_owned(), "2001:db8::1".to_owned()),
-            "http://[2001:db8::1]:21114"
+            "http://[2001:db8::1]:31264"
         );
     }
 
@@ -3298,7 +3299,7 @@ mod tests {
             "https://admin.example.com"
         ));
         assert!(should_use_tcp_proxy_for_api_url(
-            "https://admin.example.com:21114/api/login",
+            "https://admin.example.com:31264/api/login",
             "https://admin.example.com"
         ));
         assert!(!should_use_tcp_proxy_for_api_url(
